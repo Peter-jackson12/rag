@@ -1,0 +1,39 @@
+[project]
+name = "rag"
+version = "0.1.0"
+description = "RAG 강의 실습문제 답안 노트북 환경"
+readme = "README.md"
+authors = [
+    { name = "Peter-jackson12", email = "246292196+Peter-jackson12@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+# 노트북 %pip install 줄에서 고정한 버전을 그대로 따른다(답안 출력 재현용).
+dependencies = [
+    "pypdf==6.21.4",
+    "python-dotenv",
+    "openai",
+    "numpy",
+    "pandas",
+    "onnxruntime==1.32.0",
+    "tokenizers==0.23.3",
+    "huggingface-hub",
+    "langchain-core>=1,<2",
+    "langchain-text-splitters==1.2.0",
+    "langchain-chroma==1.2.0",
+    "chromadb==1.5.9",
+    "langchain-openai==1.8.7",
+]
+
+[project.optional-dependencies]
+# 3장2강 RAGAS 평가용(무겁고 별도 API 사용량이 든다). 필요할 때만: uv sync --extra eval
+eval = ["ragas==0.4.3"]
+
+[dependency-groups]
+dev = ["ipykernel"]
+
+[project.scripts]
+rag = "rag:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
